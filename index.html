@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radioactive Waste Calculator</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Simple localStorage-backed storage bridge (polyfill)
+      (function(){
+        if (!window.storage) {
+          window.storage = {
+            async get(key, shared=false){ 
+              const v = localStorage.getItem((shared?'__shared__':'') + key);
+              if (v===null) throw new Error('not found');
+              return { value: v };
+            },
+            async set(key, value, shared=false){
+              localStorage.setItem((shared?'__shared__':'') + key, value);
+              return true;
+            },
+            async delete(key){
+              localStorage.removeItem(key);
+              localStorage.removeItem('__shared__' + key);
+            }
+          };
+        }
+      })();
+    </script>
+  </body>
+</html>
